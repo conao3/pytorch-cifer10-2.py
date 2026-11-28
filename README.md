@@ -1,9 +1,14 @@
-# pytorch-cifer10-2.py
+<p align="center"><img src="docs/assets/banner.png" alt="pytorch-cifer10-2.py: A convolutional neural network that classifies CIFAR-10 images with PyTorch" width="880"></p>
+
+<p align="center"><strong>A convolutional neural network that classifies CIFAR-10 images with PyTorch</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/pytorch-cifer10-2.py" alt="License"></a> <a href="https://github.com/conao3/pytorch-cifer10-2.py/stargazers"><img src="https://img.shields.io/github/stars/conao3/pytorch-cifer10-2.py?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>pytorch-cifer10-2.py</h1>
 
 A convolutional neural network implementation for CIFAR-10 image classification using PyTorch.
-
-[![License](https://img.shields.io/github/license/conao3/pytorch-cifer10-2.py.svg?style=flat-square)](https://github.com/conao3/pytorch-cifer10-2.py/blob/master/LICENSE)
-[![Release](https://img.shields.io/github/tag/conao3/pytorch-cifer10-2.py.svg?style=flat-square)](https://github.com/conao3/pytorch-cifer10-2.py/releases)
 
 ## Overview
 
