@@ -1,73 +1,42 @@
 <p align="center"><img src="docs/assets/banner.png" alt="pytorch-cifer10-2.py: A convolutional neural network that classifies CIFAR-10 images with PyTorch" width="880"></p>
-
 <p align="center"><strong>A convolutional neural network that classifies CIFAR-10 images with PyTorch</strong></p>
-
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/pytorch-cifer10-2.py" alt="License"></a> <a href="https://github.com/conao3/pytorch-cifer10-2.py/stargazers"><img src="https://img.shields.io/github/stars/conao3/pytorch-cifer10-2.py?style=flat" alt="GitHub stars"></a></p>
-
 <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
 
-<h1>pytorch-cifer10-2.py</h1>
-
-A convolutional neural network implementation for CIFAR-10 image classification using PyTorch.
-
-## Overview
-
-This project implements a CNN classifier for the CIFAR-10 dataset. The network architecture consists of convolutional layers followed by fully connected layers, designed for efficient image classification across 10 categories.
-
-## Requirements
-
-- Python 3.x
-- PyTorch
-- torchvision
-- NumPy
-- Matplotlib
-- scikit-learn
+Building an end-to-end image classification experiment in PyTorch benefits from keeping the model definition, dataset loaders, training loop, and scoring utilities clearly separated. `pytorch-cifer10-2.py` implements a compact CNN for 32x32 RGB CIFAR-10 images alongside modular training and evaluation helpers.
 
 ## Installation
 
+Clone the repository and install the Python dependencies:
+
 ```bash
+git clone https://github.com/conao3/pytorch-cifer10-2.py.git
+cd pytorch-cifer10-2.py
 pip install torch torchvision numpy matplotlib scikit-learn
-pip install segmentation-models-pytorch
-```
-
-For development:
-
-```bash
-pip install rope jedi flake8 autopep8 yapf black
-```
-
-## Project Structure
-
-```
-pytorch-cifer10-2.py/
-├── network.py        # CNN model definition
-├── network_fit.py    # Training routines
-├── datasets.py       # Data loading utilities
-├── score.py          # Evaluation metrics
-├── score_calc.py     # Score calculations
-├── savescore.py      # Score persistence
-├── cnn.ipynb         # Jupyter notebook demo
-└── Makefile          # Build automation
 ```
 
 ## Usage
 
-The CNN architecture processes 32x32 RGB images through two convolutional layers with max pooling, followed by three fully connected layers for classification.
+Open `cnn.ipynb` in Jupyter to run the full CIFAR-10 training and evaluation workflow, or import the `Net` architecture directly from `network.py`:
 
 ```python
+import torch
 from network import Net
 
 model = Net()
+sample = torch.randn(1, 3, 32, 32)
+logits = model(sample)
+print(logits.shape)  # torch.Size([1, 10])
 ```
+
+### Project Layout
+
+- `network.py`: defines `Net`, a CNN with 2 convolutional layers, max-pooling, and 3 fully connected layers for 32x32 RGB inputs.
+- `datasets.py`: loads and prepares the CIFAR-10 training and test splits.
+- `network_fit.py`: runs the training and validation loops.
+- `score.py`: computes classification metrics and evaluation summaries.
+- `cnn.ipynb`: interactive notebook combining data loading, training, and result visualization.
 
 ## License
 
-MIT License
-
-Copyright (c) Naoya Yamashita
-
-See [LICENSE](./LICENSE) for details.
-
-## Author
-
-Naoya Yamashita ([@conao3](https://github.com/conao3))
+Licensed under the [Apache-2.0 License](LICENSE). Copyright (c) conao3.
